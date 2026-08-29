@@ -14,6 +14,20 @@
 
 ## 安装与使用
 
+### 一条命令安装并启动
+
+打开“终端”，粘贴下面这条命令并回车：
+
+```bash
+/bin/bash -c "$(/usr/bin/curl -fsSL https://raw.githubusercontent.com/brucewong666/Xcode-zh/main/install.sh)"
+```
+
+安装脚本会下载 `1.0.5-experimental` Release、核对 SHA-256，将完整工具安装到 `~/Applications/XcodeZH`，然后直接打开操作菜单。若该目录已有旧版本，脚本会先将旧目录改名备份，不会直接删除。
+
+不想直接运行网络脚本时，可以先[查看 `install.sh`](https://github.com/brucewong666/Xcode-zh/blob/main/install.sh)，确认内容后再执行；也可以使用下面的手动方式。
+
+### 手动安装
+
 1. 解压完整的 `XcodeZH` 文件夹到 Mac，不能只复制 `.command`。
 2. 在终端执行：
 
