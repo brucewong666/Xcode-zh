@@ -65,14 +65,16 @@ validate_tool() {
 }
 
 is_apfs() {
-  local filesystem
-  filesystem=$(/usr/sbin/diskutil info -plist /Applications 2>/dev/null | \
+  local filesystem device
+  device=$(/bin/df -P /Applications 2>/dev/null | /usr/bin/awk 'NR==2 {print $1}')
+  [[ -n "$device" ]] || return 1
+  filesystem=$(/usr/sbin/diskutil info -plist "$device" 2>/dev/null | \
     /usr/bin/plutil -extract FilesystemType raw -o - - 2>/dev/null || true)
   [[ "$filesystem" == "apfs" ]]
 }
 
 ensure_source() { [[ -d "$SOURCE/Contents/MacOS" ]] || { fail "未找到 $SOURCE"; return 1; }; }
-ensure_target() { [[ -d "$TARGET/Contents/MacOS" ]] || { fail "未找到 $TARGET，请先创建副本。"; return 1; }; }
+ensure_target() { [[ -d "$TARGET/Contents/MacOS" ]] || { fail "未找到 ${TARGET}，请先创建副本。"; return 1; }; }
 marker_path() { printf '%s' "$TARGET/Contents/Resources/.xcodezh-managed"; }
 
 ensure_not_running() {
@@ -127,7 +129,7 @@ build_matches() {
   target_build=$(/usr/bin/python3 "$HELPER" info --target "$TARGET" | \
     /usr/bin/python3 -c 'import json,sys; print(json.load(sys.stdin)["build"])')
   [[ "$source_build" == "$target_build" ]] || {
-    fail "Build 不一致：原版 $source_build，副本 $target_build。请恢复干净克隆。"; return 1;
+    fail "Build 不一致：原版 ${source_build}，副本 ${target_build}。请恢复干净克隆。"; return 1;
   }
 }
 
